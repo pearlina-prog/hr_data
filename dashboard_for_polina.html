@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TA Metrics · SC · Q1 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1117;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.5}
+.container{max-width:1400px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;font-weight:700;color:#e2e8f0;margin-bottom:4px}
+h2{font-size:16px;font-weight:600;color:#a5b4fc;margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid #2d3748}
+h3{font-size:13px;font-weight:600;color:#94a3b8;margin-bottom:10px}
+.subtitle{color:#64748b;font-size:12px;margin-bottom:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#1a1d27;border-radius:10px;padding:20px;border:1px solid #2d3748}
+.metric-card{background:#1a1d27;border-radius:10px;padding:16px 20px;border:1px solid #2d3748;text-align:center}
+.metric-val{font-size:32px;font-weight:700;line-height:1.1;margin-bottom:2px}
+.metric-lbl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.metric-sub{font-size:11px;color:#64748b;margin-top:3px}
+.red{color:#ef4444}.yellow{color:#f59e0b}.green{color:#22c55e}.blue{color:#6366f1}.purple{color:#a78bfa}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600}
+.badge-red{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+.badge-yellow{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.3)}
+.badge-green{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+.badge-orange{background:rgba(249,115,22,.15);color:#f97316;border:1px solid rgba(249,115,22,.3)}
+.badge-blue{background:rgba(99,102,241,.15);color:#6366f1;border:1px solid rgba(99,102,241,.3)}
+.badge-gray{background:rgba(100,116,139,.1);color:#94a3b8;border:1px solid rgba(100,116,139,.2)}
+.chart-wrap{position:relative;height:280px}
+.chart-wrap-lg{position:relative;height:360px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 10px;background:#0f1117;color:#64748b;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #2d3748;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #1e2535;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(99,102,241,.04)}
+.tbl-scroll{overflow-x:auto}
+.note{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);border-radius:8px;padding:10px 14px;font-size:12px;color:#a5b4fc;margin-bottom:14px}
+.note-warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:10px 14px;font-size:12px;color:#f59e0b;margin-bottom:14px}
+footer{text-align:center;padding:32px 0 16px;color:#4a5568;font-size:11px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<h1>TA Metrics · SC · Q1 2026</h1>
+<p class="subtitle">Дані: PeopleForce ATS · Аудитний період: 01.01.2026 – 26.03.2026 · Сформовано: 27.03.2026</p>
+
+<!-- ════════════════════════════════════════════
+     💰 ФІНАНСОВИЙ ВПЛИВ SLA
+     ════════════════════════════════════════════ -->
+<h2>💰 Фінансовий вплив SLA</h2>
+<div class="note-warn">Денна ставка = Річна зарплата / 365 к.д. Зарплата береться з PeopleForce: бюджет вакансії або очікування кандидата — вираховується середнє значення по вакансії. Якщо даних немає — бенчмарк по рівню. Курс: 43.55 грн/USD.</div>
+
+<div style="display:flex;flex-direction:column;gap:24px;margin-bottom:16px">
+
+  <!-- SLA Breach Cost -->
+  <div class="card">
+    <h3>🔴 Вартість порушень SLA (відкриті + закриті із запізненням)</h3>
+    <div style="display:flex;gap:32px;margin-bottom:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.07)">
+      <div>
+        <div class="metric-val red" style="font-size:26px;line-height:1.2">$12 785</div>
+        <div class="metric-lbl" style="margin-top:2px">Вартість порушень</div>
+        <div class="metric-sub">556 994 грн</div>
+      </div>
+      <div>
+        <div class="metric-val red" style="font-size:26px;line-height:1.2">9</div>
+        <div class="metric-lbl" style="margin-top:2px">Вакансій з порушенням</div>
+        <div class="metric-sub">+277 к.д. понад SLA</div>
+      </div>
+    </div>
+    <div class="tbl-scroll" style="max-height:320px;overflow-y:auto">
+    <table>
+    <thead style="position:sticky;top:0;z-index:2;background:#1a1d27"><tr>
+      <th>Назва</th><th>Відділ</th><th>Рівень</th><th>Рекрутер</th><th>Статус</th>
+      <th>Денна ставка $</th><th>К.д. понад SLA</th><th>SLA ліміт</th><th>Breach Cost $</th>
+    </tr></thead>
+    <tbody id="breach-cost-body"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Early Close Savings -->
+  <div class="card">
+    <h3>🌟 Вакансії закриті до SLA ліміту</h3>
+    <div class="note-warn" style="margin-bottom:12px">Заощадження = Денна ставка × к.д. раніше SLA. За базу береться SLA <em>рівня нижче</em> (наприклад, для Senior — SLA Middle = 45 к.д.). Junior у таблицю не входить — для нього немає нижчого рівня.</div>
+    <div style="display:flex;gap:32px;margin-bottom:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.07)">
+      <div>
+        <div class="metric-val green" style="font-size:26px;line-height:1.2">$102 876</div>
+        <div class="metric-lbl" style="margin-top:2px">Early Close Savings</div>
+        <div class="metric-sub">4 480 200 грн</div>
+      </div>
+      <div>
+        <div class="metric-val green" style="font-size:26px;line-height:1.2">44</div>
+        <div class="metric-lbl" style="margin-top:2px">Вакансій закрито до SLA</div>
+        <div class="metric-sub">1 157 к.д. раніше SLA</div>
+      </div>
+    </div>
+    <div class="tbl-scroll" style="max-height:320px;overflow-y:auto">
+    <table>
+    <thead style="position:sticky;top:0;z-index:2;background:#1a1d27"><tr>
+      <th>Назва</th><th>Відділ</th><th>Рівень</th><th>Рекрутер</th>
+      <th>Денна ставка $</th><th>Закрита за (к.д.)</th><th>SLA рівня нижче</th><th>Заощаджено к.д.</th><th>Savings $</th>
+    </tr></thead>
+    <tbody id="early-close-body"></tbody>
+    </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════
+     💰 TOTAL COST PER HIRE
+     ════════════════════════════════════════════ -->
+<h2>💰 Total Cost per Hire</h2>
+<div class="card">
+  <div style="display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap">
+    <div style="min-width:180px;text-align:center;padding:16px 24px;background:#0f1117;border-radius:10px;border:2px solid #6366f1">
+      <div style="font-size:.78rem;color:#94a3b8;margin-bottom:4px">Загальний CPH</div>
+      <div style="font-size:2.6rem;font-weight:700;color:#6366f1">$1 046</div>
+      <div style="font-size:.75rem;color:#64748b;margin-top:4px">за 125 найм.</div>
+    </div>
+    <div style="flex:1;min-width:280px;padding:12px 16px;background:rgba(99,102,241,.07);border-left:3px solid #6366f1;border-radius:4px;font-size:.82rem;color:#94a3b8;line-height:1.6">
+      <strong style="color:#e2e8f0">Формула:</strong> CPH = (Внутрішні витрати + Зовнішні витрати) / Кількість наймань<br>
+      <span style="color:#64748b">Інтерв'ювери: Lead × (Junior/Middle/Senior), Head × Lead, Chief × Head.</span><br>
+      <span style="color:#64748b">Години = Технічне інтерв'ю + Друга зустріч. HR = 2 год/найм.</span>
+    </div>
+  </div>
+  <div class="tbl-scroll" style="margin-top:20px">
+  <table id="cph-breakdown-table">
+    <thead><tr>
+      <th>Категорія</th>
+      <th>Деталі</th>
+      <th style="text-align:right">Витрати (USD)</th>
+      <th style="text-align:right">% від загального</th>
+      <th style="text-align:right">CPH (USD)</th>
+    </tr></thead>
+    <tbody id="cph-breakdown-body"></tbody>
+    <tfoot id="cph-breakdown-foot"></tfoot>
+  </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     🧲 COST PER CANDIDATE (CPC)
+     ════════════════════════════════════════════ -->
+<h2>🧲 Cost per Candidate (CPC)</h2>
+<div class="card">
+  <div style="display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap">
+    <div style="min-width:180px;text-align:center;padding:16px 24px;background:#0f1117;border-radius:10px;border:2px solid #22c55e">
+      <div style="font-size:.78rem;color:#94a3b8;margin-bottom:4px">CPC</div>
+      <div style="font-size:2.6rem;font-weight:700;color:#22c55e">$22.45</div>
+      <div style="font-size:.75rem;color:#64748b;margin-top:4px">на 5 826 кандидатів</div>
+    </div>
+    <div style="flex:1;min-width:280px;padding:12px 16px;background:rgba(34,197,94,.07);border-left:3px solid #22c55e;border-radius:4px;font-size:.82rem;color:#94a3b8;line-height:1.6">
+      <strong style="color:#e2e8f0">Формула:</strong> CPC = Загальні витрати на найм / Кандидати у воронці<br>
+      <span style="color:#64748b">Загальні витрати ($130 807) = Internal + External (ті самі що у Total CPH).
+      Кандидати = <strong style="color:#e2e8f0">5 826</strong> осіб, що потрапили на перший етап (Перший контакт) з 2026-01-01 по 2026-03-26.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     🔍 ДЖЕРЕЛА ТА НАЙМАННЯ
+     ════════════════════════════════════════════ -->
+<h2>🔍 Джерела та наймання (з 01.01.2026)</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3>Cost per Hire by Source (USD)</h3>
+    <div class="chart-wrap-lg"><canvas id="c-cph"></canvas></div>
+    <p style="margin-top:12px;padding:10px 12px;background:rgba(245,158,11,.08);border-left:3px solid #f59e0b;border-radius:4px;font-size:.82rem;color:#fbbf24;line-height:1.5">
+      ⚠️ Деякі джерела дають дешевих кандидатів, але низької якості (висока плинність). Тому цю метрику варто завжди читати разом з <strong>Quality of Hire by Source</strong>.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Таблиця джерел (з 01.01.2026)</h3>
+    <div class="tbl-scroll">
+    <table>
+    <thead><tr><th>Джерело</th><th>Наймань</th><th>Витрати Q1</th><th>CPH (USD)</th><th>% наймань</th></tr></thead>
+    <tbody id="src-body"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     🎯 QUALITY OF HIRE (Q4 2025)
+     ════════════════════════════════════════════ -->
+<h2>🎯 Quality of Hire (Q4 2025)</h2>
+<div class="note" style="margin-bottom:14px">
+  <strong>QoH = (137 − 31) / 137 × 100% = 77.4%</strong><br>
+  Наймання: закриті вакансії з плану Q4 (Статус = Закрита × Кількість на Q4), без JarvisHeart.<br>
+  Не пройшли трайл: записи з аркушу <em>Звільнені (trial_sucs.xlsx)</em> де Тип звільнення = ВТ і Дата початку ∈ 01.10–31.12.2025 (Q4), по підрозділах.
+</div>
+<div class="grid g3">
+  <div class="metric-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px">
+    <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Загальний Quality of Hire · Q4 2025</div>
+    <div class="metric-val green" style="font-size:60px">77.4%</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:10px;line-height:1.8">
+      <strong>137</strong> найнято &nbsp;·&nbsp;
+      <span style="color:#ef4444">31</span> не пройшли трайл &nbsp;·&nbsp;
+      <span style="color:#22c55e">106</span> пройшли
+    </div>
+  </div>
+  <div class="card">
+    <h3>По підрозділах</h3>
+    <table id="qoh-div-table">
+      <thead><tr>
+        <th>Підрозділ</th>
+        <th style="text-align:right">Найнято</th>
+        <th style="text-align:right">Не пройшли</th>
+        <th style="text-align:right">Пройшли</th>
+        <th style="text-align:right">QoH %</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="qoh-tbody"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>По джерелах</h3>
+    <div style="font-size:11px;color:#64748b;margin-bottom:10px">
+      Найнято = ті що залишились + ті що пішли. Джерело звільнених — з trial_sucs.xlsx.
+    </div>
+    <table id="qoh-src-table">
+      <thead><tr>
+        <th>Джерело</th>
+        <th style="text-align:right">Найнято</th>
+        <th style="text-align:right">Не пройшли</th>
+        <th style="text-align:right">Пройшли</th>
+        <th style="text-align:right">QoH %</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="qoh-src-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>TA Dashboard · SC · Дані: PeopleForce ATS · 01.01.2026 – 26.03.2026 · Сформовано 27.03.2026</footer>
+
+</div><!-- /container -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// HARDCODED DATA (стан на 26.03.2026)
+// ═══════════════════════════════════════════════════════
+
+const UAH_TO_USD = 43.55;
+const SALARY_WD_DIVISOR = 365;
+
+const SLA_BREACH_COST = {"total_usd":12785,"vac_count":9,"days_over_total":277,"items":[{"id":161854,"title":"Product Manager (Mobile App)","dept":"Product Platform","level":"middle","recruiter":"Анастасія nastasya","status":"open","days_open":128,"sla_limit":45,"days_over":83,"daily_rate_usd":52.6,"breach_cost_usd":4366,"from_pf_salary":false},{"id":165262,"title":"Middle Affiliate Manager","dept":"Marketing","level":"middle","recruiter":"Валерія kaleria","status":"open","days_open":121,"sla_limit":45,"days_over":76,"daily_rate_usd":52.6,"breach_cost_usd":3998,"from_pf_salary":false},{"id":180204,"title":"Middle QA Automation Engineer","dept":"Technical","level":"middle","recruiter":"Марія MariiaB","status":"open","days_open":59,"sla_limit":45,"days_over":14,"daily_rate_usd":96.89,"breach_cost_usd":1356,"from_pf_salary":null},{"id":174910,"title":"Lawyer Assistant","dept":"Legal","level":"junior","recruiter":"Євгеній jackson24","status":"open","days_open":86,"sla_limit":30,"days_over":56,"daily_rate_usd":19.63,"breach_cost_usd":1099,"from_pf_salary":null},{"id":176388,"title":"VIP retention manager","dept":"Revenue","level":"junior","recruiter":"Юлія yuli_pro","status":"closed_late","days_open":57,"sla_limit":30,"days_over":27,"daily_rate_usd":25.94,"breach_cost_usd":700,"from_pf_salary":null},{"id":186609,"title":"International Legal Specialist","dept":"Legal","level":"junior","recruiter":"Юлія juls","status":"open","days_open":36,"sla_limit":30,"days_over":6,"daily_rate_usd":105.7,"breach_cost_usd":634,"from_pf_salary":null},{"id":177955,"title":"Financial Manager","dept":"Financial","level":"senior","recruiter":"Марія maria_recruiter","status":"closed_late","days_open":70,"sla_limit":60,"days_over":10,"daily_rate_usd":41.72,"breach_cost_usd":417,"from_pf_salary":null},{"id":178544,"title":"Retention Vip Supervisor","dept":"Customer Operations","level":"middle","recruiter":"Юлія yuli_pro","status":"open","days_open":48,"sla_limit":45,"days_over":3,"daily_rate_usd":49.32,"breach_cost_usd":148,"from_pf_salary":null},{"id":177811,"title":"SOC and Incident Handling Analyst","dept":"Information Security","level":"junior","recruiter":"Софія senorita","status":"closed_late","days_open":32,"sla_limit":30,"days_over":2,"daily_rate_usd":33.73,"breach_cost_usd":67,"from_pf_salary":null}]};
+
+const EARLY_CLOSE_SAVINGS = {"total_usd":102876,"vac_count":44,"days_saved_total":1157,"items":[{"id":175616,"title":"Head of PMO","dept":"PMO","level":"head","recruiter":"Євгеній jackson24","days_to_close":0,"sla_limit":90,"lower_sla":75,"days_saved":75,"daily_rate_usd":230.14,"savings_usd":17260,"from_pf_salary":null},{"id":177290,"title":"Chief Government Relations Officer","dept":"Marketing","level":"head","recruiter":"Марина marina","days_to_close":21,"sla_limit":90,"lower_sla":75,"days_saved":54,"daily_rate_usd":147.95,"savings_usd":7989,"from_pf_salary":false},{"id":186354,"title":"CRM Lead","dept":"CRM Stream","level":"lead","recruiter":"Марина marina","days_to_close":3,"sla_limit":75,"lower_sla":60,"days_saved":57,"daily_rate_usd":131.51,"savings_usd":7496,"from_pf_salary":null},{"id":181734,"title":"Head of Talent Acquisition","dept":"HR","level":"head","recruiter":"Євгеній jackson24","days_to_close":32,"sla_limit":90,"lower_sla":75,"days_saved":43,"daily_rate_usd":152.75,"savings_usd":6568,"from_pf_salary":null},{"id":185829,"title":"Senior BE Developer (СRM)","dept":"CRM Stream","level":"senior","recruiter":"Марія MariiaB","days_to_close":4,"sla_limit":60,"lower_sla":45,"days_saved":41,"daily_rate_usd":156.16,"savings_usd":6403,"from_pf_salary":null},{"id":191266,"title":"QA Team lead","dept":"Product Platform","level":"lead","recruiter":"Юлія juls","days_to_close":13,"sla_limit":75,"lower_sla":60,"days_saved":47,"daily_rate_usd":104.19,"savings_usd":4897,"from_pf_salary":null},{"id":188544,"title":"Senior L&D Specialist","dept":"HR","level":"senior","recruiter":"Марина marina","days_to_close":1,"sla_limit":60,"lower_sla":45,"days_saved":44,"daily_rate_usd":87.12,"savings_usd":3833,"from_pf_salary":null},{"id":188553,"title":"Senior L&D Specialist","dept":"HR","level":"senior","recruiter":"Марина marina","days_to_close":1,"sla_limit":60,"lower_sla":45,"days_saved":44,"daily_rate_usd":87.12,"savings_usd":3833,"from_pf_salary":null},{"id":191608,"title":"Call center Team Lead","dept":"Customer Operations","level":"lead","recruiter":"Юлія yuli_pro","days_to_close":6,"sla_limit":75,"lower_sla":60,"days_saved":54,"daily_rate_usd":65.75,"savings_usd":3550,"from_pf_salary":null},{"id":183034,"title":"Head of Retention","dept":"Revenue","level":"head","recruiter":"Анастасія nastasya","days_to_close":47,"sla_limit":90,"lower_sla":75,"days_saved":28,"daily_rate_usd":117.96,"savings_usd":3303,"from_pf_salary":null},{"id":186228,"title":"Senior BE Developer","dept":"Casino & Core Stream","level":"senior","recruiter":"Марія MariiaB","days_to_close":21,"sla_limit":60,"lower_sla":45,"days_saved":24,"daily_rate_usd":117.67,"savings_usd":2824,"from_pf_salary":null},{"id":189127,"title":"React Native Developer","dept":"Technical","level":"middle","recruiter":"Марія MariiaB","days_to_close":10,"sla_limit":45,"lower_sla":30,"days_saved":20,"daily_rate_usd":126.54,"savings_usd":2531,"from_pf_salary":null},{"id":181229,"title":"Senior SMM Manager","dept":"Marketing","level":"senior","recruiter":"Марина marina","days_to_close":6,"sla_limit":60,"lower_sla":45,"days_saved":39,"daily_rate_usd":57.53,"savings_usd":2244,"from_pf_salary":true},{"id":193155,"title":"Application Manager","dept":"Product Platform","level":"middle","recruiter":"Євгеній jackson24","days_to_close":3,"sla_limit":45,"lower_sla":30,"days_saved":27,"daily_rate_usd":82.19,"savings_usd":2219,"from_pf_salary":null},{"id":180051,"title":"Data Analytics","dept":"Data Analytics","level":"senior","recruiter":"Марина marina","days_to_close":14,"sla_limit":60,"lower_sla":45,"days_saved":31,"daily_rate_usd":60.82,"savings_usd":1885,"from_pf_salary":null},{"id":191246,"title":"Events & Engagement Manager","dept":"Marketing","level":"middle","recruiter":"Марія maria_recruiter","days_to_close":6,"sla_limit":45,"lower_sla":30,"days_saved":24,"daily_rate_usd":76.7,"savings_usd":1841,"from_pf_salary":null},{"id":179514,"title":"Event Manager","dept":"Marketing","level":"lead","recruiter":"Марія maria_recruiter","days_to_close":35,"sla_limit":75,"lower_sla":60,"days_saved":25,"daily_rate_usd":73.41,"savings_usd":1835,"from_pf_salary":null},{"id":177803,"title":"Senior Affiliate Manager","dept":"Marketing","level":"senior","recruiter":"Юлія juls","days_to_close":21,"sla_limit":60,"lower_sla":45,"days_saved":24,"daily_rate_usd":73.15,"savings_usd":1756,"from_pf_salary":null},{"id":186520,"title":"СRM Sport Manager","dept":"CRM Stream","level":"senior","recruiter":"Валерія kaleria","days_to_close":20,"sla_limit":60,"lower_sla":45,"days_saved":25,"daily_rate_usd":63.88,"savings_usd":1597,"from_pf_salary":null},{"id":185243,"title":"AI/3D Motion Designer","dept":"Marketing","level":"middle","recruiter":"Марина marina","days_to_close":14,"sla_limit":45,"lower_sla":30,"days_saved":16,"daily_rate_usd":92.05,"savings_usd":1473,"from_pf_salary":null},{"id":191250,"title":"QA Manual [Gaming]","dept":"Casino & Core Stream","level":"middle","recruiter":"Валерія kaleria","days_to_close":10,"sla_limit":45,"lower_sla":30,"days_saved":20,"daily_rate_usd":73.64,"savings_usd":1473,"from_pf_salary":null},{"id":185160,"title":"Business Process Manager","dept":"HR","level":"senior","recruiter":"Юлія juls","days_to_close":28,"sla_limit":60,"lower_sla":45,"days_saved":17,"daily_rate_usd":80.88,"savings_usd":1375,"from_pf_salary":null},{"id":183886,"title":"Technical Talent Sourcer","dept":"HR","level":"senior","recruiter":"Марина marina","days_to_close":20,"sla_limit":60,"lower_sla":45,"days_saved":25,"daily_rate_usd":52.83,"savings_usd":1321,"from_pf_salary":null},{"id":192561,"title":"Writer","dept":"PR","level":"middle","recruiter":"Марина marina","days_to_close":7,"sla_limit":45,"lower_sla":30,"days_saved":23,"daily_rate_usd":56.45,"savings_usd":1298,"from_pf_salary":null},{"id":187230,"title":"Delivery Driver","dept":"Office Administration","level":"middle","recruiter":"Марина marina","days_to_close":0,"sla_limit":45,"lower_sla":30,"days_saved":30,"daily_rate_usd":42.74,"savings_usd":1282,"from_pf_salary":null},{"id":187801,"title":"Cleaning Specialist","dept":"Office Administration","level":"middle","recruiter":"Юлія yuli_pro","days_to_close":7,"sla_limit":45,"lower_sla":30,"days_saved":23,"daily_rate_usd":52.6,"savings_usd":1210,"from_pf_salary":false},{"id":184653,"title":"Event&Community Manager","dept":"Marketing","level":"middle","recruiter":"Євгеній jackson24","days_to_close":2,"sla_limit":45,"lower_sla":30,"days_saved":28,"daily_rate_usd":38.63,"savings_usd":1082,"from_pf_salary":null},{"id":184915,"title":"1SL Chat Operator","dept":"Customer Operations","level":"senior","recruiter":"Яніна bittersweet","days_to_close":16,"sla_limit":60,"lower_sla":45,"days_saved":29,"daily_rate_usd":36.0,"savings_usd":1044,"from_pf_salary":null},{"id":188838,"title":"1SL Chat Operator","dept":"Customer Operations","level":"senior","recruiter":"Юлія yuli_pro","days_to_close":17,"sla_limit":60,"lower_sla":45,"days_saved":28,"daily_rate_usd":36.0,"savings_usd":1008,"from_pf_salary":null},{"id":189130,"title":"Retention VIP manager","dept":"Revenue","level":"middle","recruiter":"Юлія yuli_pro","days_to_close":4,"sla_limit":45,"lower_sla":30,"days_saved":26,"daily_rate_usd":32.88,"savings_usd":855,"from_pf_salary":null},{"id":188458,"title":"Facebook / TikTok Ads Specialist","dept":"Marketing","level":"middle","recruiter":"Марія maria_recruiter","days_to_close":19,"sla_limit":45,"lower_sla":30,"days_saved":11,"daily_rate_usd":58.98,"savings_usd":649,"from_pf_salary":null},{"id":177214,"title":"Office Manager","dept":"Office Administration","level":"middle","recruiter":"Марина marina","days_to_close":10,"sla_limit":45,"lower_sla":30,"days_saved":20,"daily_rate_usd":29.59,"savings_usd":592,"from_pf_salary":null},{"id":188463,"title":"Call Operator","dept":"Revenue","level":"middle","recruiter":"Яніна bittersweet","days_to_close":5,"sla_limit":45,"lower_sla":30,"days_saved":25,"daily_rate_usd":23.01,"savings_usd":575,"from_pf_salary":null},{"id":177807,"title":"Media buyer/ In-App Traffic Manager","dept":"Marketing","level":"middle","recruiter":"Марія maria_recruiter","days_to_close":15,"sla_limit":45,"lower_sla":30,"days_saved":15,"daily_rate_usd":38.07,"savings_usd":571,"from_pf_salary":null},{"id":175173,"title":"PR Manager","dept":"PR","level":"middle","recruiter":"Анастасія nastasya","days_to_close":23,"sla_limit":45,"lower_sla":30,"days_saved":7,"daily_rate_usd":81.14,"savings_usd":568,"from_pf_salary":null},{"id":186976,"title":"Finance Specialist","dept":"Financial","level":"middle","recruiter":"Марія maria_recruiter","days_to_close":20,"sla_limit":45,"lower_sla":30,"days_saved":10,"daily_rate_usd":45.01,"savings_usd":450,"from_pf_salary":null},{"id":178421,"title":"Creative Copywriter","dept":"CRM Stream","level":"middle","recruiter":"Марія maria_recruiter","days_to_close":21,"sla_limit":45,"lower_sla":30,"days_saved":9,"daily_rate_usd":46.59,"savings_usd":419,"from_pf_salary":null},{"id":180065,"title":"Direct Manager","dept":"Marketing","level":"senior","recruiter":"Анастасія nastasya","days_to_close":21,"sla_limit":60,"lower_sla":45,"days_saved":24,"daily_rate_usd":17.36,"savings_usd":417,"from_pf_salary":null},{"id":178166,"title":"Recruiter","dept":"HR","level":"middle","recruiter":"Євгеній jackson24","days_to_close":24,"sla_limit":45,"lower_sla":30,"days_saved":6,"daily_rate_usd":63.02,"savings_usd":378,"from_pf_salary":null},{"id":183457,"title":"Quality Assurance Call Line","dept":"Customer Operations","level":"middle","recruiter":"Юлія yuli_pro","days_to_close":13,"sla_limit":45,"lower_sla":30,"days_saved":17,"daily_rate_usd":22.13,"savings_usd":376,"from_pf_salary":null},{"id":185535,"title":"Call Operator","dept":"Revenue","level":"middle","recruiter":"Яніна bittersweet","days_to_close":18,"sla_limit":45,"lower_sla":30,"days_saved":12,"daily_rate_usd":18.58,"savings_usd":223,"from_pf_salary":null},{"id":186974,"title":"Content manager \\ Casino manager \\ Game manager","dept":"Product Platform","level":"middle","recruiter":"Валерія kaleria","days_to_close":27,"sla_limit":45,"lower_sla":30,"days_saved":3,"daily_rate_usd":55.89,"savings_usd":168,"from_pf_salary":null},{"id":179758,"title":"Call Line Operator","dept":"Revenue","level":"middle","recruiter":"Яніна bittersweet","days_to_close":24,"sla_limit":45,"lower_sla":30,"days_saved":6,"daily_rate_usd":23.34,"savings_usd":140,"from_pf_salary":null},{"id":183038,"title":"Middle Atlassian Administrator","dept":"ITOps","level":"middle","recruiter":"Марина marina","days_to_close":29,"sla_limit":45,"lower_sla":30,"days_saved":1,"daily_rate_usd":65.1,"savings_usd":65,"from_pf_salary":null}]};
+
+const TOTAL_CPH_DATA = {
+  "total_hires": 125,
+  "period_months": 2.76,
+  "tech_interviews": 885,
+  "second_meetings": 154,
+  "recruiter": {"monthly_usd":22100,"period_months":2.76,"total_usd":60996,"cph_usd":488},
+  "interviewers": {
+    "hours_per_session": 2,
+    "total_hours": 2078.0,
+    "by_level": {
+      "Lead":  {"hours":1571.8, "note":"техн. інтерв'ю Junior/Middle/Senior"},
+      "Head":  {"hours":400.9,  "note":"техн. інтерв'ю Lead + друга зустріч після Lead"},
+      "Chief": {"hours":105.3,  "note":"техн. інтерв'ю Head + друга зустріч після Head/Chief"}
+    },
+    "hourly_rates": {"Chief":48.61,"Head":33.11,"Lead":21.92},
+    "total_usd": 52843,
+    "cph_usd": 423
+  },
+  "hr_onboarding": {"hours_per_hire":2,"hourly_rate_usd":12.5,"total_usd":3125,"cph_usd":25},
+  "internal_total_usd": 116964,
+  "internal_cph_usd": 936,
+  "external_total_usd": 13843,
+  "external_cph_usd": 111,
+  "grand_total_usd": 130807,
+  "total_cph_usd": 1046
+};
+
+const CPC_DATA = {"total_candidates":5826,"grand_total_usd":130807,"cpc_usd":22.45};
+
+const CPH_DATA = [
+  {"src":"Внутрішня рекомендація","hires":49,"cost_usd":5850,"cph":119,"note":"реферальні бонуси за Q1"},
+  {"src":"Djinni","hires":28,"cost_usd":2673,"cph":95,"note":"116 400 UAH / 43.55 = $2 673"},
+  {"src":"LinkedIn","hires":18,"cost_usd":700,"cph":39,"note":"підписка на всіх рекрутерів"},
+  {"src":"Robota.ua","hires":11,"cost_usd":1378,"cph":125,"note":"60 000 UAH / 43.55 = $1 378; Rabota.ua + Robota.ua об'єднано"},
+  {"src":"DOU","hires":4,"cost_usd":1979,"cph":495,"note":"344 800 UAH/рік → 86 200/кв → $1 979"},
+  {"src":"Рекрутингове агенство","hires":1,"cost_usd":1263,"cph":1263,"note":"55 000 UAH / 43.55 = $1 263"},
+  {"src":"Зовнішня рекомендація","hires":2,"cost_usd":0,"cph":0,"note":"безкоштовно"},
+  {"src":"Додано вручну","hires":0,"cost_usd":0,"cph":0,"note":"прямий пошук рекрутера — входить у зарплату команди"}
+];
+
+const SOURCE_STATS = {
+  "Внутрішня рекомендація":{"hires":49,"rate":39.2},
+  "Djinni":{"hires":28,"rate":22.4},
+  "LinkedIn":{"hires":18,"rate":14.4},
+  "Robota.ua":{"hires":11,"rate":8.8},
+  "невідомо":{"hires":7,"rate":5.6},
+  "DOU":{"hires":4,"rate":3.2},
+  "Кар'єрний сайт":{"hires":4,"rate":3.2},
+  "Зовнішня рекомендація":{"hires":2,"rate":1.6},
+  "Рекрутингове агенство":{"hires":1,"rate":0.8},
+  "Happy Monday":{"hires":1,"rate":0.8},
+  "Рекрутингове агенство (Стас)":{"hires":0,"rate":0.0},
+  "Таргет":{"hires":0,"rate":0.0},
+  "Work.ua":{"hires":0,"rate":0.0},
+  "телеграм канали":{"hires":0,"rate":0.0},
+  "Iryna Shepitko (sourcer)":{"hires":0,"rate":0.0}
+};
+
+const QOH_DATA = {
+  "total_hires":137,"trial_failures":31,"passed":106,"qoh_pct":77.4,
+  "by_division":[
+    {"div":"Beton","hires":40,"failures":3,"passed":37,"qoh_pct":92.5},
+    {"div":"Dev HUB","hires":20,"failures":3,"passed":17,"qoh_pct":85.0},
+    {"div":"Operational HUB","hires":22,"failures":4,"passed":18,"qoh_pct":81.8},
+    {"div":"Slot City","hires":55,"failures":21,"passed":34,"qoh_pct":61.8}
+  ]
+};
+
+const QOH_SOURCE_DATA = {"by_source":[
+  {"src":"Внутрішня рекомендація","hires":83,"failures":8,"passed":75,"qoh_pct":90.4},
+  {"src":"Djinni","hires":38,"failures":2,"passed":36,"qoh_pct":94.7},
+  {"src":"LinkedIn","hires":30,"failures":4,"passed":26,"qoh_pct":86.7},
+  {"src":"Rabota.ua","hires":20,"failures":14,"passed":6,"qoh_pct":30.0},
+  {"src":"невідомо","hires":17,"failures":0,"passed":17,"qoh_pct":100.0},
+  {"src":"Кар'єрний сайт","hires":12,"failures":1,"passed":11,"qoh_pct":91.7},
+  {"src":"DOU","hires":8,"failures":1,"passed":7,"qoh_pct":87.5},
+  {"src":"Агенція","hires":5,"failures":0,"passed":5,"qoh_pct":100.0},
+  {"src":"Зовнішня рекомендація","hires":4,"failures":1,"passed":3,"qoh_pct":75.0}
+]};
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+const COLORS = {
+  red:'#ef4444',yellow:'#f59e0b',green:'#22c55e',blue:'#6366f1',
+  purple:'#a78bfa',teal:'#2dd4bf',orange:'#f97316'
+};
+const CHART_DEFAULTS = {
+  plugins:{
+    legend:{labels:{color:'#94a3b8',font:{size:11},boxWidth:12}},
+    tooltip:{backgroundColor:'#1e2535',titleColor:'#e2e8f0',bodyColor:'#94a3b8',borderColor:'#2d3748',borderWidth:1}
+  },
+  scales:{
+    x:{ticks:{color:'#64748b',size:11},grid:{color:'rgba(255,255,255,0.06)'}},
+    y:{ticks:{color:'#64748b',size:11},grid:{color:'rgba(255,255,255,0.06)'}}
+  }
+};
+
+function fmtUSD(v){ return '$' + Math.round(v).toLocaleString('uk-UA').replace(/\u00A0/g,' '); }
+function fmtUAH(v){ return Math.round(v).toLocaleString('uk-UA').replace(/\u00A0/g,' ') + ' грн'; }
+function fmtRate(v){ return '$' + v.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\u00A0/g,' '); }
+
+function lvlBadge(l){
+  const m={junior:'#22c55e',middle:'#6366f1',senior:'#f59e0b',lead:'#ec4899',head:'#a78bfa','c-level':'#ef4444',unknown:'#4a5568'};
+  return `<span style="color:${m[l]||'#94a3b8'};font-weight:600">${l}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// SLA FINANCIAL IMPACT
+// ═══════════════════════════════════════════════════════
+(function(){
+  const bc = SLA_BREACH_COST;
+  const ec = EARLY_CLOSE_SAVINGS;
+  const fx = UAH_TO_USD;
+
+  // Breach Cost table
+  const tb1 = document.getElementById('breach-cost-body');
+  bc.items.forEach(v => {
+    const statusBadge = v.status === 'open'
+      ? '<span class="badge badge-red">🔴 відкрита</span>'
+      : '<span class="badge badge-orange">🟠 закрита (пізно)</span>';
+    const salNote = v.from_pf_salary === false ? '<span style="color:#475569;font-size:10px;margin-left:2px">(бенч.)</span>' : '';
+    tb1.insertAdjacentHTML('beforeend',`<tr style="background:rgba(239,68,68,0.08)">
+      <td><strong>${v.title}</strong></td>
+      <td style="color:#94a3b8;font-size:12px">${v.dept}</td>
+      <td>${lvlBadge(v.level)}</td>
+      <td style="font-size:12px">${v.recruiter}</td>
+      <td>${statusBadge}</td>
+      <td style="color:#94a3b8;font-size:12px">${fmtRate(v.daily_rate_usd)}${salNote}</td>
+      <td><strong class="red">+${v.days_over}</strong></td>
+      <td style="color:#64748b">${v.sla_limit}</td>
+      <td><strong class="red">${fmtUSD(v.breach_cost_usd)}</strong></td>
+    </tr>`);
+  });
+
+  // Early Close table
+  const tb2 = document.getElementById('early-close-body');
+  ec.items.forEach(v => {
+    const salNote = v.from_pf_salary === false ? '<span style="color:#475569;font-size:10px;margin-left:2px">(бенч.)</span>' : '';
+    tb2.insertAdjacentHTML('beforeend',`<tr style="background:rgba(34,197,94,0.08)">
+      <td><strong>${v.title}</strong></td>
+      <td style="color:#94a3b8;font-size:12px">${v.dept}</td>
+      <td>${lvlBadge(v.level)}</td>
+      <td style="font-size:12px">${v.recruiter}</td>
+      <td style="color:#94a3b8;font-size:12px">${fmtRate(v.daily_rate_usd)}${salNote}</td>
+      <td><strong class="green">${v.days_to_close}</strong></td>
+      <td style="color:#64748b">${v.lower_sla ?? '—'}</td>
+      <td><strong class="green">${v.days_saved}</strong></td>
+      <td><strong class="green">${fmtUSD(v.savings_usd)}</strong></td>
+    </tr>`);
+  });
+})();
+
+// ═══════════════════════════════════════════════════════
+// TOTAL CPH BREAKDOWN TABLE
+// ═══════════════════════════════════════════════════════
+(function(){
+  const t = TOTAL_CPH_DATA;
+  const grand = t.grand_total_usd;
+  const fx = UAH_TO_USD;
+
+  const rows = [
+    {
+      cat:'👥 Зарплата команди рекрутерів',
+      det:`Recruiters salaries × ${t.period_months} міс`,
+      usd:t.recruiter.total_usd, cph:t.recruiter.cph_usd
+    },
+    {
+      cat:"🎙 Час інтерв'юерів",
+      det:`${t.interviewers.total_hours} год · Lead: ${t.interviewers.by_level.Lead.hours}г · Head: ${t.interviewers.by_level.Head.hours}г · Chief: ${t.interviewers.by_level.Chief.hours}г`,
+      usd:t.interviewers.total_usd, cph:t.interviewers.cph_usd
+    },
+    {
+      cat:'🤝 HR онбординг/пребординг',
+      det:`${t.hr_onboarding.hours_per_hire} год × $${t.hr_onboarding.hourly_rate_usd}/год × ${t.total_hires} найм.`,
+      usd:t.hr_onboarding.total_usd, cph:t.hr_onboarding.cph_usd
+    },
+    {
+      cat:'📢 Зовнішні джерела (job boards, агенції, реф.)',
+      det:'Сума source_costs.json за квартал',
+      usd:t.external_total_usd, cph:t.external_cph_usd, sep:true
+    }
+  ];
+
+  const tbody = document.getElementById('cph-breakdown-body');
+  rows.forEach(r => {
+    const pct = (r.usd / grand * 100).toFixed(1);
+    const sep = r.sep ? 'border-top:2px solid #2d3144;' : '';
+    tbody.insertAdjacentHTML('beforeend',`<tr style="${sep}">
+      <td><strong>${r.cat}</strong></td>
+      <td style="color:#94a3b8;font-size:.82rem">${r.det}</td>
+      <td style="text-align:right"><strong>$${r.usd.toLocaleString()}</strong><br><span style="color:#64748b;font-size:.75rem">₴${Math.round(r.usd * fx).toLocaleString()}</span></td>
+      <td style="text-align:right">${pct}%</td>
+      <td style="text-align:right;color:#6366f1"><strong>$${r.cph}</strong></td>
+    </tr>`);
+  });
+
+  document.getElementById('cph-breakdown-foot').innerHTML = `<tr style="border-top:2px solid #6366f1;background:rgba(99,102,241,.07)">
+    <td colspan="2"><strong>Загальні витрати на найм</strong></td>
+    <td style="text-align:right"><strong>$${grand.toLocaleString()}</strong><br><span style="color:#64748b;font-size:.75rem">₴${Math.round(grand * fx).toLocaleString()}</span></td>
+    <td style="text-align:right"><strong>100%</strong></td>
+    <td style="text-align:right;color:#6366f1;font-size:1.1rem"><strong>$${t.total_cph_usd}</strong></td>
+  </tr>`;
+})();
+
+// ═══════════════════════════════════════════════════════
+// SOURCES: CPH BAR CHART + TABLE
+// ═══════════════════════════════════════════════════════
+(function(){
+  const cphKnown = CPH_DATA.filter(d=>d.cph!==null).sort((a,b)=>a.cph-b.cph);
+  const cphLabs  = cphKnown.map(d=>d.src.length>22?d.src.slice(0,22)+'…':d.src);
+  const cphVals  = cphKnown.map(d=>d.cph);
+  const cphColors= cphVals.map(v=>v===0?COLORS.green:v<=150?COLORS.green:v<=400?COLORS.yellow:COLORS.red);
+
+  new Chart(document.getElementById('c-cph'),{
+    type:'bar',
+    data:{labels:cphLabs,datasets:[{label:'CPH (USD)',data:cphVals,backgroundColor:cphColors,borderRadius:4}]},
+    options:{
+      indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{...CHART_DEFAULTS.plugins,legend:{display:false},
+        tooltip:{callbacks:{label:c=>c.raw===0?'$0 (безкоштовно)':'$'+c.raw}}},
+      scales:{
+        x:{ticks:{color:'#94a3b8',callback:v=>'$'+v},grid:{color:'rgba(255,255,255,.05)'}},
+        y:{ticks:{color:'#e2e8f0'},grid:{display:false}}
+      }
+    }
+  });
+
+  const tbody = document.getElementById('src-body');
+  const cphMap = Object.fromEntries(CPH_DATA.map(d=>[d.src, d]));
+  const allSrcs = Object.entries(SOURCE_STATS)
+    .sort((a,b)=>{
+      const ca=cphMap[a[0]], cb=cphMap[b[0]];
+      const haA=ca&&ca.cph!==null, haB=cb&&cb.cph!==null;
+      if(haA&&!haB) return -1; if(!haA&&haB) return 1;
+      if(haA&&haB) return ca.cph-cb.cph;
+      return b[1].hires-a[1].hires;
+    });
+
+  allSrcs.forEach(([src, ss])=>{
+    const d = cphMap[src]||{};
+    const cph  = d.cph  !== undefined ? d.cph  : null;
+    const cost = d.cost_usd !== undefined ? d.cost_usd : null;
+    const cphCell = cph===null
+      ? '<span style="color:#64748b">—</span>'
+      : cph===0
+        ? '<span style="color:#22c55e">$0</span>'
+        : `<strong style="color:${cph<=150?'#22c55e':cph<=400?'#f59e0b':'#ef4444'}">$${cph}</strong>`;
+    const costCell = cost===null ? '<span style="color:#64748b">—</span>'
+      : cost===0 ? '$0' : ('$'+cost.toLocaleString());
+    const rate = ss.rate||0;
+    tbody.insertAdjacentHTML('beforeend',`<tr>
+      <td>${src}${d.note?`<br><span style="color:#64748b;font-size:.75rem">${d.note}</span>`:''}</td>
+      <td><strong>${ss.hires||0}</strong></td>
+      <td>${costCell}</td>
+      <td>${cphCell}</td>
+      <td>${rate>0?`<span class="${rate>=10?'green':rate>=3?'yellow':''}">${rate}%</span>`:'—'}</td>
+    </tr>`);
+  });
+})();
+
+// ═══════════════════════════════════════════════════════
+// QUALITY OF HIRE
+// ═══════════════════════════════════════════════════════
+(function(){
+  function renderQohRows(data, tbodyId) {
+    const tbody = document.getElementById(tbodyId);
+    data.forEach(d => {
+      const color = d.qoh_pct >= 70 ? '#22c55e' : d.qoh_pct >= 50 ? '#f59e0b' : '#ef4444';
+      const barW   = Math.round(d.qoh_pct);
+      const barFail= Math.round(d.hires > 0 ? d.failures / d.hires * 100 : 0);
+      const label  = d.div || d.src;
+      tbody.insertAdjacentHTML('beforeend',`<tr>
+        <td><strong>${label}</strong></td>
+        <td style="text-align:right">${d.hires}</td>
+        <td style="text-align:right;color:#ef4444">${d.failures}</td>
+        <td style="text-align:right;color:#22c55e">${d.passed}</td>
+        <td style="text-align:right;color:${color};font-weight:700">${d.qoh_pct}%</td>
+        <td style="min-width:80px;padding-left:8px">
+          <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2d3748">
+            <div style="width:${barW}%;background:#22c55e"></div>
+            <div style="width:${barFail}%;background:#ef4444"></div>
+          </div>
+        </td>
+      </tr>`);
+    });
+  }
+  renderQohRows(QOH_DATA.by_division, 'qoh-tbody');
+  renderQohRows(QOH_SOURCE_DATA.by_source, 'qoh-src-tbody');
+})();
+</script>
+</body>
+</html>
